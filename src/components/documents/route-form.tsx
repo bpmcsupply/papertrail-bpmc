@@ -19,12 +19,20 @@ export function RouteForm({ doc, departments, personnel, listHref }: { doc: Docu
   const submit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
-    start(async () => {
-      const r = await routeDocument(doc.id, fd);
-      if (!r.ok) return toast.error(r.error);
-      toast.success("Movement recorded in tracking history");
-      if (r.leftAccess) router.push(listHref); // document moved outside this user's access
-    });
+   start(async () => {
+  const r = await routeDocument(doc.id, fd);
+
+  if (!r.ok) {
+    toast.error(r.error);
+    return;
+  }
+
+  toast.success("Movement recorded in tracking history");
+
+  if (r.leftAccess) {
+    router.push(listHref);
+  }
+});
   };
   return (
     <form key={doc.updated_at} onSubmit={submit} className="grid gap-4 sm:grid-cols-3">

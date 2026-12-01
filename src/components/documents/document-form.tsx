@@ -24,12 +24,22 @@ export function DocumentForm({ doc, departments, personnel, defaultType }: { doc
   const submit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
-    start(async () => {
-      const r = doc ? await updateDocument(doc.id, fd) : await createDocument(fd);
-      if (!r.ok) return toast.error(r.error);
-      toast.success("tracking_number" in r ? `Registered ${r.tracking_number}` : "Document updated");
-      setOpen(false);
-    });
+start(async () => {
+  const r = doc
+    ? await updateDocument(doc.id, fd)
+    : await createDocument(fd);
+
+  if (!r.ok) {
+    toast.error(r.error);
+    return;
+  }
+
+  toast.success(
+    "tracking_number" in r
+      ? `Registered ${r.tracking_number}`
+      : "Document updated"
+  );
+});
   };
   return (
     <>
