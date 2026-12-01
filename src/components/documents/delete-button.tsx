@@ -10,20 +10,24 @@ export function DeleteDocumentButton({ id, tracking, redirectTo, label }: { id: 
   const [pending, start] = useTransition();
   const router = useRouter();
  const go = () => {
-  if (!confirm(`Permanently delete ${tracking} and its tracking history? This cannot be undone.`)) {
+  if (
+    !confirm(
+      `Permanently delete ${tracking} and its tracking history? This cannot be undone.`
+    )
+  ) {
     return;
   }
 
-  start(async (): Promise<void> => {
-  const r = await deleteDocument(id);
+  start(async () => {
+    const r = await deleteDocument(id);
 
-  if (!r.ok) {
-    toast.error(r.error);
-    return;
-  }
+    if (!r.ok) {
+      toast.error(r.error);
+      return;
+    }
 
-  toast.success(`${tracking} deleted`);
-});
+    toast.success(`${tracking} deleted`);
+  });
 };
   return (
     <Button variant={label ? "destructive" : "ghost"} size={label ? "default" : "icon"} title="Delete" disabled={pending} onClick={go}>
